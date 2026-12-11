@@ -57,7 +57,7 @@ def init(no_color: bool = False) -> None:
         try:
             import ctypes
 
-            k = ctypes.windll.kernel32
+            k = ctypes.windll.kernel32  # type: ignore[attr-defined]
             h = k.GetStdHandle(-11)
             mode = ctypes.c_uint32()
             if k.GetConsoleMode(h, ctypes.byref(mode)):

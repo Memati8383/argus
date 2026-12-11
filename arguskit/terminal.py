@@ -53,7 +53,7 @@ def _enable_vt() -> bool:
         return True
     try:
         import ctypes
-        kernel = ctypes.windll.kernel32
+        kernel = ctypes.windll.kernel32  # type: ignore[attr-defined]
         kernel.GetStdHandle.restype = ctypes.c_void_p
         handle = ctypes.c_void_p(kernel.GetStdHandle(-11))
         mode = ctypes.c_uint32()
@@ -191,13 +191,13 @@ def _windows_facts() -> list[tuple[str, str]]:
 
         status = MemoryStatus()
         status.length = ctypes.sizeof(status)
-        kernel = ctypes.windll.kernel32
+        kernel = ctypes.windll.kernel32  # type: ignore[attr-defined]
         if kernel.GlobalMemoryStatusEx(ctypes.byref(status)):
             gib = 1024 ** 3
             rows.append(("Bellek", _meter((status.total - status.avail) / gib, status.total / gib)))
         kernel.GetTickCount64.restype = ctypes.c_uint64
         rows.append(("Calisma", _duration(kernel.GetTickCount64() / 1000)))
-        admin = ctypes.windll.shell32.IsUserAnAdmin()
+        admin = ctypes.windll.shell32.IsUserAnAdmin()  # type: ignore[attr-defined]
         rows.append(("Yetki", "Yonetici" if admin else "Standart kullanici"))
     except (ImportError, AttributeError, OSError):
         pass

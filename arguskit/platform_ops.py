@@ -66,7 +66,7 @@ def _distro_name() -> str:
 def _is_admin() -> bool:
     try:
         if IS_WINDOWS:
-            return bool(ctypes.windll.shell32.IsUserAnAdmin())
+            return bool(ctypes.windll.shell32.IsUserAnAdmin())  # type: ignore[attr-defined]
         geteuid = getattr(os, "geteuid", None)
         return bool(geteuid and geteuid() == 0)
     except Exception:
@@ -205,7 +205,7 @@ class Backend:
         sys.stdout.flush()
         if IS_WINDOWS:
             try:
-                ctypes.windll.kernel32.SetConsoleTitleW(text)
+                ctypes.windll.kernel32.SetConsoleTitleW(text)  # type: ignore[attr-defined]
             except Exception:
                 pass
 
@@ -321,7 +321,7 @@ class WindowsBackend(Backend):
 
     def uptime(self) -> str:
         try:
-            ms = ctypes.windll.kernel32.GetTickCount64()
+            ms = ctypes.windll.kernel32.GetTickCount64()  # type: ignore[attr-defined]
             secs = int(ms / 1000)
             d, rem = divmod(secs, 86400)
             h, rem = divmod(rem, 3600)

@@ -27,7 +27,7 @@ def _mem() -> dict:
 
         stat = MEMORYSTATUSEX()
         stat.dwLength = ctypes.sizeof(MEMORYSTATUSEX)
-        if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stat)):
+        if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stat)):  # type: ignore[attr-defined]
             out["total_gb"] = round(stat.ullTotalPhys / 2**30, 1)
             out["free_gb"] = round(stat.ullAvailPhys / 2**30, 1)
             out["load"] = f"{stat.dwMemoryLoad}%"

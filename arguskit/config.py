@@ -19,7 +19,7 @@ def detect_system_lang() -> str:
     """Detect system language ('tr' or 'en') from OS/locale."""
     if os.name == "nt":
         try:
-            lang_id = ctypes.windll.kernel32.GetUserDefaultUILanguage()
+            lang_id = ctypes.windll.kernel32.GetUserDefaultUILanguage()  # type: ignore[attr-defined]
             if (lang_id & 0x3FF) == 0x1F:  # LANG_TURKISH
                 return "tr"
             return "en"
