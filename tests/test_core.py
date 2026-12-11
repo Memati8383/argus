@@ -236,11 +236,11 @@ class TestRegressions(TempHomeMixin, unittest.TestCase):
 class TestConfigAndWorkspace(TempHomeMixin, unittest.TestCase):
     def test_detect_language_from_env(self) -> None:
         with patch.object(config.os, "name", "posix"), patch.dict(
-            config.os.environ, {"LANG": "tr_TR.UTF-8"}, clear=False
+            config.os.environ, {"LC_ALL": "", "LC_MESSAGES": "", "LANG": "tr_TR.UTF-8"}, clear=False
         ):
             self.assertEqual(config.detect_system_lang(), "tr")
         with patch.object(config.os, "name", "posix"), patch.dict(
-            config.os.environ, {"LANG": "en_US.UTF-8"}, clear=False
+            config.os.environ, {"LC_ALL": "", "LC_MESSAGES": "", "LANG": "en_US.UTF-8"}, clear=False
         ):
             self.assertEqual(config.detect_system_lang(), "en")
 
