@@ -10,6 +10,10 @@
 
 ARGUS sıfır zorunlu Python bağımlılığıyla çalışır. Tüm ağ erişimi tek bir katmandan (`arguskit.net`) geçer; böylece proxy, zaman aşımı, yeniden deneme, TLS, DNS-over-HTTPS ve `--dry-run` davranışı bütün modüllerde tutarlı kalır.
 
+<p align="center">
+  <img src="docs/argus-demo.gif" alt="ARGUS tanıtımı — açılış, domain taraması, modüller, fail-closed proxy, raporlar ve kalite kapıları" width="600">
+</p>
+
 > **Yasal uyarı**
 >
 > ARGUS yalnızca **sahibi olduğunuz** veya **yazılı izin aldığınız** sistemlerde, servislerde ve hesaplarda kullanılmak üzere tasarlanmıştır. Yetkisiz tarama, erişim denemesi, veri toplama veya gizlilik ihlali birçok ülkede suçtur. Kullandığınız üçüncü taraf servislerin kullanım koşullarına ve yerel mevzuata uymak tamamen kullanıcının sorumluluğundadır. Ayrıntılar için [SECURITY.md](SECURITY.md).
