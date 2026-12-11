@@ -1,0 +1,65 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    name: Build and publish distributions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install build tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install build
+
+      - name: Verify tag matches package version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version=$(python -c "import argparse, pathlib, re; text = pathlib.Path('arguskit/__init__.py').read_text(encoding='utf-8'); print(re.search(r'__version__ = \"([^\"]+)\"', text).group(1))")
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$version" != "$tag" ]; then
+            echo "tag $GITHUB_REF_NAME does not match __version__ $version" >&2
+            exit 1
+          fi
+
+      - name: Build sdist and wheel
+        run: python -m build
+
+      - name: Smoke-test the wheel
+        run: |
+          python -m venv /tmp/argus-release
+          /tmp/argus-release/bin/python -m pip install --quiet --no-deps dist/*.whl
+          /tmp/argus-release/bin/argus --version
+          /tmp/argus-release/bin/argus --scan domain --target example.com --dry-run --quiet --json > /tmp/out.json
+          python -c "import json; data = json.load(open('/tmp/out.json')); assert data['action'] == 'domain'"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: argus-dist
+          path: dist/*
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
+          fail_on_unmatched_files: true
