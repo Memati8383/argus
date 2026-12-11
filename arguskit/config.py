@@ -11,7 +11,7 @@ from typing import Any
 
 from . import logging_setup
 
-CONFIG_DIR = Path.home() / ".argus"
+CONFIG_DIR = Path(os.environ.get("ARGUS_HOME") or (Path.home() / ".argus"))
 CONFIG_PATH = CONFIG_DIR / "config.json"
 
 
